@@ -17,4 +17,17 @@
   function onScroll() { header.classList.toggle('scrolled', window.scrollY > 8); }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+
+  // Click tracking hook. Pushes { event, location, link_text } to window.dataLayer.
+  // No tracker is installed; nothing leaves the browser until a tag manager reads dataLayer.
+  window.dataLayer = window.dataLayer || [];
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest ? e.target.closest('[data-track]') : null;
+    if (!el) return;
+    window.dataLayer.push({
+      event: el.getAttribute('data-track'),
+      location: el.getAttribute('data-location') || '',
+      link_text: (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80)
+    });
+  });
 })();
