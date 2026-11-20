@@ -46,5 +46,5 @@ Positioning: "the hospital video studio" — a national-leader production house,
 - Build pass 1: tokens + header + hero + proof strip (dark cinematic), commit + push, fetch the Vercel preview URL.
 
 ## Blocked
-- ~~Push to origin~~ RESOLVED 14:20 IST 20-11-2026: the peer CC session pushed d3db664 to origin with the Qlarify account; the Vercel preview built successfully (link above). `git push` from this session still 403s (active gh account has no write access) — future work is committed locally; note each one here so a permitted context can push.
+- ~~Push to origin~~ RESOLVED 14:20 IST 20-11-2026: the peer CC session pushed d3db664 to origin with the Qlarify account; the Vercel preview built successfully (link above). `git push` from this session still 403s (active gh account has no write access) — future work is committed locally; note each one here so a permitted context can push. 14:25 IST 20-11-2026: the peer session declined to push further progress-file commits (site content d3db664 is already on origin; only this progress file is ahead locally — a7bfe10 and later). Zeeshan decides at the review whether to push it.
 - Real showreel / stills from client work: needs his permission ask (GTM decision 5) — placeholder frames meanwhile, marked like the existing BLANK pattern.
