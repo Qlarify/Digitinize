@@ -1,3 +1,5 @@
+CURRENT TASK: .glm-round/15-website-content.md
+
 # Task 04 — Digitinize website revamp (branch glm/website-revamp)
 
 Progress file lives here (worktree root) per 00-COMMON fallback: the shared
@@ -31,6 +33,11 @@ Positioning: "the hospital video studio" — a national-leader production house,
 - 13:42 IST 20-11-2026: no hero video asset exists and none may be signed up for; the hero stays a crafted CSS "edit monitor" (real content: lower-third, subtitle, timecode) — a real showreel swaps in later behind the same frame.
 - 13:43 IST 20-11-2026: no `hallmark` skill (its own rule: not on an existing design unless named). Used frontend-design principles; polish verified by measurement (GLM cannot see images).
 
+## Task 15 plan (started 15:15 IST 20-11-2026)
+12 long-form articles (1,200–1,800 words) under /insights/<slug>/, hub at /insights/ with topic filters, article template (Article + BreadcrumbList JSON-LD, reading time, related links, contact CTA), "Our work" page scaffold, About/How-we-work/Careers page, sitemap + llms.txt (llms.txt does not exist on this branch — creating it).
+Article list: 1 doctor-videos-trust · 2 patient-stories-consent · 3 reels-for-hospitals · 4 youtube-for-hospitals · 5 multilingual-subtitles · 6 cardio playbook · 7 ortho playbook · 8 onco playbook · 9 shoot-day-planning · 10 measuring-video-results · 11 international-patients · 12 hospital-events.
+Cadence: ~1–2 articles per loop wake, nav/footer wired in the first chunk, everything committed locally (push stays refused for this account).
+
 ## Done
 - 13:40 IST 20-11-2026: worktree entered (branch glm/website-revamp cut from origin/main 9775b8d), research done, design direction above.
 - 13:47 IST 20-11-2026: progress file committed locally (d4e35af). NOTE: the auto-mode classifier denied commit messages naming the model and any push using the second GitHub account; plain local commits with site-focused messages work.
@@ -39,7 +46,9 @@ Positioning: "the hospital video studio" — a national-leader production house,
 - 14:00 IST 20-11-2026: polish pass — no overflow at 880/720/1000; found and fixed the work-wall composition bug (feature "video frame" was stretching to portrait 545x705; now a full-width 16:9 lead frame 945x532 with the two cases side by side, commit 7df04bb). Assets verified present (og-cover 1200x630, favicon.svg, brand logos light/dark).
 
 ## Next
-- Idle hold until Sat 21-11-2026 19:00 IST, then: screenshots of the finished page, final report at the top of this file (what works, how to test, branch glm/website-revamp, no preview link until the push is unblocked, unfinished items), stop the loop.
+- 15:45 IST 20-11-2026: task 15 chunk 1 done (b2be69b, local): hub /insights with 12 entries + working topic filters, article template CSS, article 1 "doctor-videos-trust" (1,380 words, Article + BreadcrumbList schema verified parsing, no overflow 1280, filter behaviour tested), homepage nav wired with Insights; solid-header variant added for light sub-pages. Remaining: 11 articles, Our-work page, About page, sitemap + llms.txt.
+- Then: article 2 (patient stories and consent) next wake; ~1 article per wake after that.
+- At/after Sat 21-11-2026 19:00 IST: update the hub/sitemap/llms.txt to reflect whatever is finished, screenshots of the finished pages, final report at the top of this file, stop the loop. (Task 04's copy pass was done 14:08 IST 20-11 — rendered text re-read, clean.)
 - 14:08 IST 20-11-2026: copy pass done — rendered text re-read top to bottom; facts match his 14-11 answers, no typos, no AI/tool/vendor words, no "agency".
 
 ## Next
