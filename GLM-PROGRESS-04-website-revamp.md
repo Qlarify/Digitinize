@@ -1,4 +1,4 @@
-CURRENT TASK: .glm-round/15-website-content.md
+CURRENT TASK: W-D quality pass (.glm-round/20-BACKLOG.md item, claimed 08:47 IST 21-11-2026 in .glm-round/progress/CLAIMS.md) — DONE, see GLM-QUALITY-PASS-W-D.md (commit 2a85bcc). Task 04 and task 15 also complete. Next unclaimed backlog item: W-C (careers page + application form).
 
 # Task 04 — Digitinize website revamp (branch glm/website-revamp)
 
@@ -37,6 +37,8 @@ Positioning: "the hospital video studio" — a national-leader production house,
 12 long-form articles (1,200–1,800 words) under /insights/<slug>/, hub at /insights/ with topic filters, article template (Article + BreadcrumbList JSON-LD, reading time, related links, contact CTA), "Our work" page scaffold, About/How-we-work/Careers page, sitemap + llms.txt (llms.txt does not exist on this branch — creating it).
 Article list: 1 doctor-videos-trust · 2 patient-stories-consent · 3 reels-for-hospitals · 4 youtube-for-hospitals · 5 multilingual-subtitles · 6 cardio playbook · 7 ortho playbook · 8 onco playbook · 9 shoot-day-planning · 10 measuring-video-results · 11 international-patients · 12 hospital-events.
 Cadence: ~1–2 articles per loop wake, nav/footer wired in the first chunk, everything committed locally (push stays refused for this account).
+
+- 09:05 IST 21-11-2026: W-D quality pass done (2a85bcc, local): no-JS nav fallback on all 17 pages, three real heading-order jumps fixed (hub, our-work, about), 404 description added; re-audit zero issues; report table in GLM-QUALITY-PASS-W-D.md.
 
 ## Done
 - 13:40 IST 20-11-2026: worktree entered (branch glm/website-revamp cut from origin/main 9775b8d), research done, design direction above.
