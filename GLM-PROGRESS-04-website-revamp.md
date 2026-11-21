@@ -1,4 +1,4 @@
-CURRENT TASK: W-D quality pass (.glm-round/20-BACKLOG.md item, claimed 08:47 IST 21-11-2026 in .glm-round/progress/CLAIMS.md) — DONE, see GLM-QUALITY-PASS-W-D.md (commit 2a85bcc). Task 04 and task 15 also complete. Next unclaimed backlog item: W-C (careers page + application form).
+CURRENT TASK: W-C careers (claimed 08:56 IST 21-11-2026) — DONE (90e2be0): /careers page with open roles, what-we-look-for, shoot-day standards and an application form posting to /api/lead type "job" (email fallback while no backend). W-D quality pass DONE (2a85bcc). Tasks 04 and 15 DONE. All four backlog items now claimed (W-A, W-B by other sessions; W-C, W-D here). Remaining: idle hold, then final report at/after Sat 19:00 IST.
 
 # Task 04 — Digitinize website revamp (branch glm/website-revamp)
 
@@ -39,6 +39,7 @@ Article list: 1 doctor-videos-trust · 2 patient-stories-consent · 3 reels-for-
 Cadence: ~1–2 articles per loop wake, nav/footer wired in the first chunk, everything committed locally (push stays refused for this account).
 
 - 09:05 IST 21-11-2026: W-D quality pass done (2a85bcc, local): no-JS nav fallback on all 17 pages, three real heading-order jumps fixed (hub, our-work, about), 404 description added; re-audit zero issues; report table in GLM-QUALITY-PASS-W-D.md.
+- 09:25 IST 21-11-2026: W-C careers done (90e2be0, local): /careers page — open roles (the two leadership roles stay hidden per BLANK-6/7), what we look for, shoot-day standards, application form -> /api/lead type "job" with the mailto fallback verified live in the browser (submit -> 404 -> fallback message). Careers links across 15 pages pointed at /careers; vercel.json /careers redirect removed; sitemap 17 URLs; llms.txt updated. Audit: 18 pages, zero issues.
 
 ## Done
 - 13:40 IST 20-11-2026: worktree entered (branch glm/website-revamp cut from origin/main 9775b8d), research done, design direction above.
