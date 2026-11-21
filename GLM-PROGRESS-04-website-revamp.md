@@ -46,8 +46,8 @@ Cadence: ~1–2 articles per loop wake, nav/footer wired in the first chunk, eve
 - 14:00 IST 20-11-2026: polish pass — no overflow at 880/720/1000; found and fixed the work-wall composition bug (feature "video frame" was stretching to portrait 545x705; now a full-width 16:9 lead frame 945x532 with the two cases side by side, commit 7df04bb). Assets verified present (og-cover 1200x630, favicon.svg, brand logos light/dark).
 
 ## Next
-- 16:2x IST 20-11: articles 2-5 done (ae6f44f, 4182fbb, 0235e6f+70986ad, 891bc70+c816443 — all local). 5 of 12 published. Orchestrator relays: second OpenCode account added; pause only when EVERY account >= 90% five_hour; after task 15, claim next items from .glm-round/20-BACKLOG.md (claim in .glm-round/progress/CLAIMS.md) until Sat 19:00 IST.
-- Remaining in task 15: articles 6-12 (cardio, ortho, onco, shoot-day planning, measuring results, international patients, events), consolidated browser verification pass, /our-work page, /about page, sitemap + llms.txt.
+- 00:2x IST 21-11: TASK 15 COMPLETE (b15335b and earlier, all local). All 12 articles published (1,241–1,390 words each, all with Article + BreadcrumbList schema); /our-work page (3 engagements + 9 'video to add' embed frames); /about page (story, numbers, how we work, careers); sitemap 15 URLs; llms.txt created; vercel.json redirects updated for the real /about. Verified: no overflow at 1280/375 on both new pages, schema parses everywhere, zero broken local links across all 16 pages.
+- Then per orchestrator: claim the next unclaimed item from .glm-round/20-BACKLOG.md (claim in .glm-round/progress/CLAIMS.md first), item after item until Sat 19:00 IST. At/after 19:00: screenshots, final report at the top of this file, stop the loop.
 - 14:08 IST 20-11-2026: copy pass done — rendered text re-read top to bottom; facts match his 14-11 answers, no typos, no AI/tool/vendor words, no "agency".
 
 ## Next
