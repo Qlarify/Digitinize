@@ -430,3 +430,20 @@ section { padding: 96px 0; }
 .mini-stats li { display: flex; align-items: baseline; gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--line); }
 .mini-stats b { font-family: var(--display); font-size: 1.25rem; font-weight: 650; white-space: nowrap; }
 .mini-stats span { color: var(--muted); font-size: .92rem; line-height: 1.45; }
+
+/* Careers page: roles list + application form */
+.roles-page { list-style: none; margin: 28px 0 0; padding: 0; border-top: 1px solid var(--line); max-width: 720px; }
+.roles-page li { display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); font-weight: 600; font-size: 1rem; color: var(--text); }
+.roles-page li span { color: var(--muted); font-weight: 400; font-size: .92rem; text-align: right; }
+.app-section { margin: 72px 0 96px; max-width: 720px; }
+.app-form { display: grid; gap: 18px; margin-top: 28px; border-top: 1px solid var(--line); padding-top: 28px; }
+.app-row { display: grid; gap: 7px; }
+.app-row label { font-weight: 600; font-size: .95rem; color: var(--text); }
+.app-row input, .app-row select, .app-row textarea { font: 400 1rem/1.5 var(--body); color: var(--text); background: var(--surface); border: 1.5px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.app-row input:focus-visible, .app-row select:focus-visible, .app-row textarea:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; border-color: var(--teal); }
+.app-status { font-size: .95rem; color: var(--muted); margin: 0; }
+.app-status.ok { color: var(--teal-ink); font-weight: 600; }
+.app-status.err { color: var(--text); }
+.app-status.err a { font-weight: 600; }
+.app-fine { font-size: .85rem; color: var(--muted); margin: 0; }
+.app-form .btn { justify-self: start; }

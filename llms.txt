@@ -7,6 +7,7 @@
 - [Home](https://digitinize.com/): hospital video production — what we make, the work, how we work, plans and contact.
 - [Our work](https://digitinize.com/our-work/): engagements and the video library (embeds added as client permissions come in).
 - [About](https://digitinize.com/about/): the company, how we work, careers.
+- [Careers](https://digitinize.com/careers/): open roles, what we look for, shoot-day standards, application form.
 - [Insights](https://digitinize.com/insights/): long-form guides for hospital marketing teams.
 
 ## Insights (guides for hospital marketing teams)
