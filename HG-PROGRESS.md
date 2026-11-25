@@ -12,6 +12,12 @@ Loop 4 of 5 (his "All five", 26-11-2026). Branch only; not merged, not deployed,
    "miss fewer cycles", "chooses your hospital for five years", "no cut, back to work Monday", "painless", "outperform English".
 4. `.vercelignore` added (same as the other hg/ website branches).
 
+## 26-11-2026 — sourced page added
+- `b33c2f1`: `playbooks/dermatology.html` (1,068 article words), linked from the home playbook list and sitemap. Sources: NHS acne,
+  atopic eczema and melanoma symptoms pages (checked 26-11-2026). Clinical wording requires the publishing dermatologist's review.
+- Verified locally: valid JSON-LD/sitemap, one H1, no mobile overflow, form has mailto POST + honeypot + privacy + prefilled-email fallback.
+  Browser console showed only the expected 501 from the static preview's absent `/api/lead`; the fallback worked.
+
 ## Open for him
 - Hindi and Kannada rewrites were written here, not by a native speaker: a native check before publishing.
 - "Reply within one working day" thank-you text kept (not a D-0120 term).
