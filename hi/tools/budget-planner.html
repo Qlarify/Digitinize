@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>अस्पताल वीडियो बजट प्लानर | Digitinize Creative</title>
-<meta name="description" content="चुनिए कि आपका अस्पताल हर महीने क्या प्रकाशित करना चाहता है — शूट डेज़, कीमत की रेंज और ईमानदार शुरुआत: एक-दिन का पायलट (लगभग ₹1 लाख) या मंथली प्लान (₹1.5 लाख/महीना से)।">
+<meta name="description" content="चुनिए कि आपका अस्पताल हर महीने क्या प्रकाशित करना चाहता है — शूट डेज़, कीमत कहाँ बैठती है और सही शुरुआत: एक-दिन का पायलट या मंथली प्लान, हमारे रेट कार्ड की तय कीमत पर।">
 <link rel="canonical" href="https://digitinize.com/hi/tools/budget-planner">
 <link rel="alternate" hreflang="en-IN" href="https://digitinize.com/tools/budget-planner">
 <link rel="alternate" hreflang="kn-IN" href="https://digitinize.com/kn/tools/budget-planner">
@@ -17,8 +17,7 @@
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Web",
   "url": "https://digitinize.com/tools/budget-planner",
-  "description": "Pick video formats and monthly volumes; get shoot days, a cost band and the right starting tier for a hospital video programme.",
-  "offers": {"@type": "Offer", "priceCurrency": "INR", "price": "150000", "description": "Monthly hospital video plans start from ₹1.5 lakh per month; a Content Day pilot is about ₹1 lakh."}
+  "description": "Pick video formats and monthly volumes; get shoot days, a cost band and the right starting tier for a hospital video programme."
 }
 </script>
 <style>
@@ -115,7 +114,7 @@ tfoot td{font-weight:700;border-bottom:none;background:#f2f6fa}
   <div class="page-head">
     <p class="kicker">Free budgeting tool</p>
     <h1>अस्पताल वीडियो बजट प्लानर</h1>
-    <p class="lede">हर महीने क्या बनवाना है, चुनिए. उसके शूट डेज़, कीमत कहाँ बैठती है और शुरुआत का सही रास्ता मिलता है. हम रेंज प्रकाशित करते हैं, बनाई हुई सटीक कीमतें नहीं; आपका असली कोट एक वर्किंग डे में आता है.</p>
+    <p class="lede">हर महीने क्या बनवाना है, चुनिए. उसके शूट डेज़, कीमत कहाँ बैठती है और शुरुआत का सही रास्ता मिलता है. हर वीडियो की कीमत पहले से तय रेट कार्ड पर होती है; सटीक कोट के लिए अपना प्लान हमें भेजिए.</p>
   </div>
 
   <section class="card" id="calculator">
@@ -199,14 +198,15 @@ tfoot td{font-weight:700;border-bottom:none;background:#f2f6fa}
     <p class="note" id="r-note"></p>
 
     <div class="priceband">
-      <b>प्रकाशित रेंज, ईमानदारी से:</b> मंथली प्लान ₹1.5 लाख/महीना से शुरू; कंटेंट डे पायलट — हर फॉर्मेट एक ही दिन में — लगभग ₹1 लाख. बेंगलुरु से बाहर यात्रा और हर अतिरिक्त सबटाइटल भाषा इससे ऊपर ले जाती है. आपका सही कोट एक वर्किंग डे में.
+      <b>कीमत कैसे तय होती है:</b> हर वीडियो की एक तय कीमत रेट कार्ड पर होती है, जो आपके साथ पहले से तय होता है, ताकि हर बिल ऑर्डर से मेल खाए. बेंगलुरु से बाहर यात्रा का ख़र्च असल लागत पर लगता है, और हर अतिरिक्त सबटाइटल भाषा प्लान में जुड़ती है. सटीक कोट के लिए नीचे प्लान भेजिए.
     </div>
   </section>
 
   <section class="contact" id="contact">
     <h2>सही कोट पाइए</h2>
     <p class="sub">यह प्लान भेजिए — हम कीमत और पहले शूट की तारीख़ के साथ जवाब देते हैं. या info@digitinize.com पर लिखिए.</p>
-    <form id="leadform" class="formgrid" novalidate>
+    <form id="leadform" class="formgrid" method="post" action="mailto:info@digitinize.com" enctype="text/plain" novalidate>
+      <div class="hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="f-leave">Leave this field empty</label><input id="f-leave" name="leave_blank" tabindex="-1" autocomplete="off"></div>
       <div><label for="f-name">आपका नाम *</label><input id="f-name" name="name" required autocomplete="name"></div>
       <div><label for="f-hosp">अस्पताल *</label><input id="f-hosp" name="hospital" required autocomplete="organization"></div>
       <div><label for="f-email">वर्क ईमेल *</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
@@ -215,6 +215,7 @@ tfoot td{font-weight:700;border-bottom:none;background:#f2f6fa}
       <div class="full"><input type="hidden" name="source" value="budget-planner-hi"><input type="hidden" name="plan" id="f-plan">
         <button class="primary" type="submit">मेरा प्लान भेजिए</button></div>
     </form>
+    <p class="formprivacy" style="font-size:13px;color:var(--ink-soft);margin-top:10px">हम ये जानकारी सिर्फ़ वीडियो के काम के बारे में आपको जवाब देने के लिए इस्तेमाल करते हैं. हम आपको किसी मेलिंग लिस्ट में नहीं जोड़ते और इसे किसी से साझा नहीं करते.</p>
     <div class="formmsg" id="formmsg" role="status"></div>
   </section>
 
@@ -264,7 +265,7 @@ tfoot td{font-weight:700;border-bottom:none;background:#f2f6fa}
     if (!p){ res.style.display='none'; return; }
 
     var tname, tprice, tdesc;
-    var TIERS = [["यहीं से शुरू कीजिए: कंटेंट डे पायलट", "लगभग ₹1 लाख, एक बार", "आपकी लिस्ट की हर चीज़, अस्पताल में एक ही दिन में: डॉक्टर बाइट्स, उसी फुटेज़ की रील, एक टूर फिल्म और कंसेंट वाली कहानी. एक महीने का वीडियो और मंथली गति का असली टेस्ट."], ["मंथली प्लान", "₹1.5 लाख/महीना से", "डॉक्टरों के ऑफिस के साथ लगभग {days} दिन की तय शूट गति, एडिट फ्लो सहित, फर्स्ट कट 2 वर्किंग डेज़ में. ज़्यादातर सिंगल-साइट और छोटे मल्टी-स्पेशलिटी अस्पताल इसी हिस्से में चलते हैं."], ["स्केल प्लान", "आपके कैलेंडर पर तय", "इस वॉल्यूम के मल्टी-यूनिट प्रोग्राम आपके ग्रुप के कैलेंडर पर बनते हैं. मंथली प्लान फिर भी ₹1.5 लाख से शुरू; इस आकार की सही संख्या एक वर्किंग डे का कोट है."]];
+    var TIERS = [["यहीं से शुरू कीजिए: कंटेंट डे पायलट", "एक दिन, रेट कार्ड की कीमत पर", "आपकी लिस्ट की हर चीज़, अस्पताल में एक ही दिन में: डॉक्टर बाइट्स, उसी फुटेज़ की रील, एक टूर फिल्म और कंसेंट वाली कहानी. एक महीने का वीडियो और मंथली गति का असली टेस्ट."], ["मंथली प्लान", "मंथली, आपके प्लान पर कोट", "डॉक्टरों के ऑफिस के साथ लगभग {days} दिन की तय शूट गति, एडिट फ्लो सहित, फर्स्ट कट 2 वर्किंग डेज़ में. ज़्यादातर सिंगल-साइट और छोटे मल्टी-स्पेशलिटी अस्पताल इसी हिस्से में चलते हैं."], ["स्केल प्लान", "आपके कैलेंडर पर तय", "इस वॉल्यूम के मल्टी-यूनिट प्रोग्राम आपके ग्रुप के कैलेंडर पर बनते हैं. इस आकार के प्लान की सही कीमत आपके कैलेंडर पर बने कोट से आती है."]];
     var pick = p.score <= 22 ? 0 : (p.score <= 55 ? 1 : 2);
     tname = TIERS[pick][0];
     tprice = TIERS[pick][1];
@@ -307,6 +308,7 @@ tfoot td{font-weight:700;border-bottom:none;background:#f2f6fa}
   document.getElementById('leadform').addEventListener('submit', function(e){
     e.preventDefault();
     var f = e.target, msg = document.getElementById('formmsg');
+    if (f.leave_blank && f.leave_blank.value){ f.reset(); return; }
     var name = f.name && f.name.value.trim();
     var email = f.email && f.email.value.trim();
     if (!name || !email || email.indexOf('@') < 1){
@@ -315,7 +317,7 @@ tfoot td{font-weight:700;border-bottom:none;background:#f2f6fa}
       return;
     }
     var data = {};
-    Array.prototype.forEach.call(f.elements, function(el){ if (el.name) data[el.name] = el.value; });
+    Array.prototype.forEach.call(f.elements, function(el){ if (el.name && el.name !== 'leave_blank') data[el.name] = el.value; });
     fetch('/api/lead', {
       method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data)
     }).then(function(r){
@@ -326,9 +328,11 @@ tfoot td{font-weight:700;border-bottom:none;background:#f2f6fa}
     }).catch(function(){
       msg.className = 'formmsg err';
       msg.textContent = 'हमारी फॉर्म सेवा अभी पहुँच रही नहीं. कृपया info@digitinize.com पर ईमेल कीजिए.';
+      leadMailto(msg, data);
     });
   });
 })();
 </script>
+<script src="/tools/leadform.js"></script>
 </body>
 </html>

@@ -94,12 +94,12 @@ button.primary:hover{background:var(--accent-dark)}
   <h2>The six films this department runs on</h2>
   <p class="hint">Each earns its place. Cut to size, never inflate — a department publishing four of these steadily beats one publishing all six badly.</p>
   <ul class="list">
-<li><b>Kidney stones: prevention patients follow</b> — Why they form, why they return, the water-and-salt truth. Stone patients are repeat patients — prevention video is a lifelong relationship in sixty seconds.</li>
-<li><b>Prostate: the screening-age explainer</b> — Every man over fifty needs this conversation; almost none have it. A urologist starting it on video reaches the exact OPD you want, family watching too.</li>
-<li><b>Urinary infections: why they keep coming back</b> — The most common, least discussed urology complaint. A calm explainer ends the self-treatment cycle and books the consultation.</li>
-<li><b>Laser stone surgery explained</b> — "No cut, same day, back to work Monday." The film that converts stone patients from pharmacy hopping to treatment — narrated graphics, not graphic footage.</li>
-<li><b>Men's health clinic introduction</b> — The silent-specialty film: urinary, hormonal and sexual health addressed with dignity. Hospitals that name it plainly own the search.</li>
-<li><b>Urology suite tour: where the tests happen</b> — Uroflow, ultrasound couch, the friendly nurse explaining what each measures and why it is painless — the mundane machinery of trust.</li>
+<li><b>Kidney stones: prevention advice that lasts</b> — Why they form, why they return, the water-and-salt truth. Stones often come back, so prevention advice stays useful for years.</li>
+<li><b>Prostate: the screening-age explainer</b> — Many men over fifty have questions about prostate screening and never ask. A urologist starting it on video reaches the exact OPD you want, family watching too.</li>
+<li><b>Urinary infections: why they keep coming back</b> — A common complaint that people rarely discuss. A calm explainer ends the self-treatment cycle and books the consultation.</li>
+<li><b>Laser stone surgery explained</b> — What laser stone treatment involves and what recovery usually looks like, explained by the urologist in narrated graphics, not graphic footage.</li>
+<li><b>Men's health clinic introduction</b> — The silent-specialty film: urinary, hormonal and sexual health addressed with dignity.</li>
+<li><b>Urology suite tour: where the tests happen</b> — Uroflow, ultrasound couch, the friendly nurse explaining what each measures and what each one feels like — the mundane machinery of trust.</li>
   </ul>
 </section>
 
@@ -124,13 +124,14 @@ button.primary:hover{background:var(--accent-dark)}
 
 <section class="card">
   <h2>Measuring it honestly</h2>
-  <p>Stone patients are measurable twice: prevention-film saves and rewatches against follow-up scan bookings, and the laser film's publication weeks against procedure enquiries. For the men's health films, watch the language split — the regional-language versions outperform English on exactly the topics embarrassment silences.</p>
+  <p>Stone patients are measurable twice: prevention-film saves and rewatches against follow-up scan bookings, and the laser film's publication weeks against procedure enquiries. For the men's health films, watch the language split — regional-language versions may matter most on the topics people find embarrassing.</p>
   <p class="notice"><b>Before you build the plan:</b> the <a href="/tools/content-plan-calculator">content-plan calculator</a> sets the monthly volumes, and the <a href="/tools/resources/measuring-video-results">measuring guide</a> sets the reporting template. The department page with shot lists and FAQs for your specialty is <a href="/tools/specialty/urology">here</a>.</p>
 </section>
   <section class="contact" id="contact">
     <h2>Run this playbook with us</h2>
     <p class="sub">Send the form and we reply with a topic sheet for your Urology department and a calendar slot for the first shoot. Or write to <a href="mailto:info@digitinize.com">info@digitinize.com</a>.</p>
-    <form id="leadform" class="formgrid" novalidate>
+    <form id="leadform" class="formgrid" method="post" action="mailto:info@digitinize.com" enctype="text/plain" novalidate>
+      <div class="hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="f-leave">Leave this field empty</label><input id="f-leave" name="leave_blank" tabindex="-1" autocomplete="off"></div>
       <div><label for="f-name">Your name *</label><input id="f-name" name="name" required autocomplete="name"></div>
       <div><label for="f-hosp">Hospital *</label><input id="f-hosp" name="hospital" required autocomplete="organization"></div>
       <div><label for="f-email">Work email *</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
@@ -139,6 +140,7 @@ button.primary:hover{background:var(--accent-dark)}
       <div class="full"><input type="hidden" name="source" value="playbook-urology">
         <button class="primary" type="submit">Send the request</button></div>
     </form>
+    <p class="formprivacy" style="font-size:13px;color:var(--ink-soft);margin-top:10px">We use these details only to reply to you about video work. We do not add you to a mailing list and we do not share them.</p>
     <div class="formmsg" id="formmsg" role="status"></div>
   </section>
   <p class="footnote">Digitinize Creative — video production for hospitals, Bengaluru. Video partner to Manipal Hospitals since 2017. 50,000+ videos produced for healthcare teams.</p>
@@ -151,6 +153,7 @@ button.primary:hover{background:var(--accent-dark)}
   document.getElementById('leadform').addEventListener('submit', function(e){
     e.preventDefault();
     var f = e.target, msg = document.getElementById('formmsg');
+    if (f.leave_blank && f.leave_blank.value){ f.reset(); return; }
     var name = f.name && f.name.value.trim();
     var email = f.email && f.email.value.trim();
     if (!name || !email || email.indexOf('@') < 1){
@@ -159,7 +162,7 @@ button.primary:hover{background:var(--accent-dark)}
       return;
     }
     var data = {};
-    Array.prototype.forEach.call(f.elements, function(el){ if (el.name) data[el.name] = el.value; });
+    Array.prototype.forEach.call(f.elements, function(el){ if (el.name && el.name !== 'leave_blank') data[el.name] = el.value; });
     fetch('/api/lead', {
       method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data)
     }).then(function(r){
@@ -170,9 +173,11 @@ button.primary:hover{background:var(--accent-dark)}
     }).catch(function(){
       msg.className = 'formmsg err';
       msg.textContent = 'Our form service is not reachable right now. Please email info@digitinize.com and we will pick it up.';
+      leadMailto(msg, data);
     });
   });
 })();
 </script>
+<script src="/tools/leadform.js"></script>
 </body>
 </html>

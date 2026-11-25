@@ -94,11 +94,11 @@ button.primary:hover{background:var(--accent-dark)}
   <h2>The six films this department runs on</h2>
   <p class="hint">Each earns its place. Cut to size, never inflate — a department publishing four of these steadily beats one publishing all six badly.</p>
   <ul class="list">
-<li><b>Screening-schedule explainer</b> — Who needs which test at which age, in one calm minute. Screening videos fill camps and catch cancers early — the outcome story every oncology department wants on record.</li>
+<li><b>Screening-schedule explainer</b> — Who needs which test at which age, in one calm minute. Screening videos help people know when to get checked.</li>
 <li><b>Chemotherapy myths vs facts</b> — A medical oncologist, unhurried, dismantling the three myths every family arrives with: hair, infection risk, "it's a last resort".</li>
-<li><b>Day-care chemotherapy suite tour</b> — The recliners, the nurses, the tea, the four-hour rhythm. Patients who have seen the suite arrive less frightened and miss fewer cycles.</li>
-<li><b>Patient journey film</b> — Biopsy fear to treatment to the one-year follow-up. Consented survivor stories are the most-watched videos on any oncology page.</li>
-<li><b>Breast-lump clinic walk-through</b> — From self-examination to FNAC in one film. Screening numbers move most when the route is familiar before the appointment.</li>
+<li><b>Day-care chemotherapy suite tour</b> — The recliners, the nurses, the tea, the four-hour rhythm. Seeing it first makes the first visit less frightening.</li>
+<li><b>Patient journey film</b> — Biopsy fear to treatment to the one-year follow-up. Filmed only with written consent, and only as the patient wants it told.</li>
+<li><b>Breast-lump clinic walk-through</b> — From self-examination to FNAC in one film. Knowing the route makes the first appointment easier to book.</li>
 <li><b>Multidisciplinary tumour-board explainer</b> — "Your case is discussed by a team, not one doctor" — trust made visible in ninety seconds.</li>
   </ul>
 </section>
@@ -110,7 +110,7 @@ button.primary:hover{background:var(--accent-dark)}
     <thead><tr><th>Month</th><th>Films</th><th>Why this month</th></tr></thead>
     <tbody>
 <tr><td>Month 1</td><td>Screening explainer + breast-lump walk-through</td><td>World Cancer Day timing (February) or any camp month</td></tr>
-<tr><td>Month 2</td><td>Myths vs facts + day-care suite tour</td><td>The two films that reduce fear-driven dropouts</td></tr>
+<tr><td>Month 2</td><td>Myths vs facts + day-care suite tour</td><td>The two films that answer the biggest fears</td></tr>
 <tr><td>Month 3</td><td>One consented survivor journey + tumour-board explainer</td><td>Anchor the quarter on a human story; close on the system behind it</td></tr>
     </tbody>
   </table>
@@ -130,7 +130,8 @@ button.primary:hover{background:var(--accent-dark)}
   <section class="contact" id="contact">
     <h2>Run this playbook with us</h2>
     <p class="sub">Send the form and we reply with a topic sheet for your Oncology department and a calendar slot for the first shoot. Or write to <a href="mailto:info@digitinize.com">info@digitinize.com</a>.</p>
-    <form id="leadform" class="formgrid" novalidate>
+    <form id="leadform" class="formgrid" method="post" action="mailto:info@digitinize.com" enctype="text/plain" novalidate>
+      <div class="hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="f-leave">Leave this field empty</label><input id="f-leave" name="leave_blank" tabindex="-1" autocomplete="off"></div>
       <div><label for="f-name">Your name *</label><input id="f-name" name="name" required autocomplete="name"></div>
       <div><label for="f-hosp">Hospital *</label><input id="f-hosp" name="hospital" required autocomplete="organization"></div>
       <div><label for="f-email">Work email *</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
@@ -139,6 +140,7 @@ button.primary:hover{background:var(--accent-dark)}
       <div class="full"><input type="hidden" name="source" value="playbook-oncology">
         <button class="primary" type="submit">Send the request</button></div>
     </form>
+    <p class="formprivacy" style="font-size:13px;color:var(--ink-soft);margin-top:10px">We use these details only to reply to you about video work. We do not add you to a mailing list and we do not share them.</p>
     <div class="formmsg" id="formmsg" role="status"></div>
   </section>
   <p class="footnote">Digitinize Creative — video production for hospitals, Bengaluru. Video partner to Manipal Hospitals since 2017. 50,000+ videos produced for healthcare teams.</p>
@@ -151,6 +153,7 @@ button.primary:hover{background:var(--accent-dark)}
   document.getElementById('leadform').addEventListener('submit', function(e){
     e.preventDefault();
     var f = e.target, msg = document.getElementById('formmsg');
+    if (f.leave_blank && f.leave_blank.value){ f.reset(); return; }
     var name = f.name && f.name.value.trim();
     var email = f.email && f.email.value.trim();
     if (!name || !email || email.indexOf('@') < 1){
@@ -159,7 +162,7 @@ button.primary:hover{background:var(--accent-dark)}
       return;
     }
     var data = {};
-    Array.prototype.forEach.call(f.elements, function(el){ if (el.name) data[el.name] = el.value; });
+    Array.prototype.forEach.call(f.elements, function(el){ if (el.name && el.name !== 'leave_blank') data[el.name] = el.value; });
     fetch('/api/lead', {
       method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data)
     }).then(function(r){
@@ -170,9 +173,11 @@ button.primary:hover{background:var(--accent-dark)}
     }).catch(function(){
       msg.className = 'formmsg err';
       msg.textContent = 'Our form service is not reachable right now. Please email info@digitinize.com and we will pick it up.';
+      leadMailto(msg, data);
     });
   });
 })();
 </script>
+<script src="/tools/leadform.js"></script>
 </body>
 </html>

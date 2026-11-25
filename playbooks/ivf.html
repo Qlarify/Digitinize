@@ -94,12 +94,12 @@ button.primary:hover{background:var(--accent-dark)}
   <h2>The six films this department runs on</h2>
   <p class="hint">Each earns its place. Cut to size, never inflate — a department publishing four of these steadily beats one publishing all six badly.</p>
   <ul class="list">
-<li><b>The first consultation, explained</b> — Fifteen minutes couples fear more than the treatment. A fertility specialist describing exactly what happens removes the fear that delays booking.</li>
+<li><b>The first consultation, explained</b> — The visit many couples worry about most. A fertility specialist describing exactly what happens removes the fear that delays booking.</li>
 <li><b>Fertility myths, answered once and for all</b> — "IVF babies are weaker", "rest for three months", "it always fails the first time" — a specialist calmly clearing the field.</li>
 <li><b>What actually affects your chances</b> — Age, AMH, weight, smoking, timing — honest numbers without false hope. Honesty is the differentiator in this specialty, and video is where it shows.</li>
-<li><b>Male-factor fertility film</b> — Half the story, almost never spoken. A urologist-and-andrologist segment normalises the conversation couples avoid.</li>
+<li><b>Male-factor fertility film</b> — Often half the story, rarely spoken. A urologist-and-andrologist segment normalises the conversation couples avoid.</li>
 <li><b>Egg freezing: the honest explainer</b> — For the career-aged audience that searches quietly. Who it works for, what it costs in time, what it cannot promise.</li>
-<li><b>Embryology lab tour</b> — Micro-injection b-roll, the grading screens, the cryo tanks — filmed to the lab director's rules, it becomes every centre's most-watched asset.</li>
+<li><b>Embryology lab tour</b> — Micro-injection b-roll, the grading screens, the cryo tanks — filmed to the lab director's rules, it shows the care behind the process.</li>
   </ul>
 </section>
 
@@ -109,7 +109,7 @@ button.primary:hover{background:var(--accent-dark)}
   <table>
     <thead><tr><th>Month</th><th>Films</th><th>Why this month</th></tr></thead>
     <tbody>
-<tr><td>Month 1</td><td>First-consultation film + myths</td><td>The entry pair that converts silent researchers into bookings</td></tr>
+<tr><td>Month 1</td><td>First-consultation film + myths</td><td>The entry pair for couples who research quietly</td></tr>
 <tr><td>Month 2</td><td>Embryology lab tour + success factors</td><td>The trust pair; publish together, link each to the other</td></tr>
 <tr><td>Month 3</td><td>Male-factor film + egg freezing explainer</td><td>Widen the funnel; both films rank for private search</td></tr>
     </tbody>
@@ -130,7 +130,8 @@ button.primary:hover{background:var(--accent-dark)}
   <section class="contact" id="contact">
     <h2>Run this playbook with us</h2>
     <p class="sub">Send the form and we reply with a topic sheet for your IVF & Fertility department and a calendar slot for the first shoot. Or write to <a href="mailto:info@digitinize.com">info@digitinize.com</a>.</p>
-    <form id="leadform" class="formgrid" novalidate>
+    <form id="leadform" class="formgrid" method="post" action="mailto:info@digitinize.com" enctype="text/plain" novalidate>
+      <div class="hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="f-leave">Leave this field empty</label><input id="f-leave" name="leave_blank" tabindex="-1" autocomplete="off"></div>
       <div><label for="f-name">Your name *</label><input id="f-name" name="name" required autocomplete="name"></div>
       <div><label for="f-hosp">Hospital *</label><input id="f-hosp" name="hospital" required autocomplete="organization"></div>
       <div><label for="f-email">Work email *</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
@@ -139,6 +140,7 @@ button.primary:hover{background:var(--accent-dark)}
       <div class="full"><input type="hidden" name="source" value="playbook-ivf">
         <button class="primary" type="submit">Send the request</button></div>
     </form>
+    <p class="formprivacy" style="font-size:13px;color:var(--ink-soft);margin-top:10px">We use these details only to reply to you about video work. We do not add you to a mailing list and we do not share them.</p>
     <div class="formmsg" id="formmsg" role="status"></div>
   </section>
   <p class="footnote">Digitinize Creative — video production for hospitals, Bengaluru. Video partner to Manipal Hospitals since 2017. 50,000+ videos produced for healthcare teams.</p>
@@ -151,6 +153,7 @@ button.primary:hover{background:var(--accent-dark)}
   document.getElementById('leadform').addEventListener('submit', function(e){
     e.preventDefault();
     var f = e.target, msg = document.getElementById('formmsg');
+    if (f.leave_blank && f.leave_blank.value){ f.reset(); return; }
     var name = f.name && f.name.value.trim();
     var email = f.email && f.email.value.trim();
     if (!name || !email || email.indexOf('@') < 1){
@@ -159,7 +162,7 @@ button.primary:hover{background:var(--accent-dark)}
       return;
     }
     var data = {};
-    Array.prototype.forEach.call(f.elements, function(el){ if (el.name) data[el.name] = el.value; });
+    Array.prototype.forEach.call(f.elements, function(el){ if (el.name && el.name !== 'leave_blank') data[el.name] = el.value; });
     fetch('/api/lead', {
       method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data)
     }).then(function(r){
@@ -170,9 +173,11 @@ button.primary:hover{background:var(--accent-dark)}
     }).catch(function(){
       msg.className = 'formmsg err';
       msg.textContent = 'Our form service is not reachable right now. Please email info@digitinize.com and we will pick it up.';
+      leadMailto(msg, data);
     });
   });
 })();
 </script>
+<script src="/tools/leadform.js"></script>
 </body>
 </html>

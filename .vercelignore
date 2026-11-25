@@ -1,0 +1,7 @@
+# Never upload to Vercel: internal notes, progress files, tooling.
+# Vercel serves every uploaded file, so anything listed here stays off digitinize.com.
+_internal/
+*.md
+.claude/
+.glm-round/
+docs/
