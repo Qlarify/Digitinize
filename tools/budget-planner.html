@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hospital Video Budget Planner | Digitinize Creative</title>
-<meta name="description" content="Pick the video formats and monthly volumes your hospital needs — get the shoot days, a cost band and the right way to start: a Content Day pilot (about ₹1 lakh) or a monthly plan (from ₹1.5 lakh per month). Your quote arrives in one working day.">
+<meta name="description" content="Pick the video formats and monthly volumes your hospital needs — get the shoot days, where the cost sits and the right way to start: a one-day Content Day pilot or a monthly plan, priced from our rate card.">
 <link rel="canonical" href="https://digitinize.com/tools/budget-planner">
 <script type="application/ld+json">
 {
@@ -14,8 +14,7 @@
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Web",
   "url": "https://digitinize.com/tools/budget-planner",
-  "description": "Pick video formats and monthly volumes; get shoot days, a cost band and the right starting tier for a hospital video programme.",
-  "offers": {"@type": "Offer", "priceCurrency": "INR", "price": "150000", "description": "Monthly hospital video plans start from ₹1.5 lakh per month; a Content Day pilot is about ₹1 lakh."}
+  "description": "Pick video formats and monthly volumes; get shoot days, a cost band and the right starting tier for a hospital video programme."
 }
 </script>
 <script type="application/ld+json">
@@ -24,9 +23,9 @@
   "@type": "FAQPage",
   "mainEntity": [
     {"@type": "Question", "name": "Why does this planner show ranges and not exact prices?",
-     "acceptedAnswer": {"@type": "Answer", "text": "Every hospital's cost depends on shoot days, travel and subtitle languages, so an honest number needs one conversation. What we can publish: monthly plans start from ₹1.5 lakh, and a Content Day pilot — every format recorded in one day — is about ₹1 lakh. Your exact quote arrives in one working day."}},
+     "acceptedAnswer": {"@type": "Answer", "text": "Every hospital's cost depends on shoot days, travel and subtitle languages, so an honest number needs one conversation. Every video has a fixed price on a rate card we agree with you up front, so every invoice matches what was ordered. Send the plan for an exact quote."}},
     {"@type": "Question", "name": "What is a Content Day pilot?",
-     "acceptedAnswer": {"@type": "Answer", "text": "One shoot day at your hospital: doctor bytes, reels from the same footage, a suite tour and any consented patient story. You get a full month's worth of video for about ₹1 lakh, and it tells both of us whether the monthly rhythm works before you commit to a plan."}},
+     "acceptedAnswer": {"@type": "Answer", "text": "One shoot day at your hospital: doctor bytes, reels from the same footage, a suite tour and any consented patient story. You get a full month's worth of video from one day, and it tells both of us whether the monthly rhythm works before you commit to a plan."}},
     {"@type": "Question", "name": "What makes a monthly plan more than the starting price?",
      "acceptedAnswer": {"@type": "Answer", "text": "More shoot days, travel to units outside Bengaluru, more subtitle languages, and heavier formats — patient journeys and procedure films take longer to edit than reels cut from the same footage."}},
     {"@type": "Question", "name": "Do you charge per video or per shoot day?",
@@ -214,14 +213,15 @@ tfoot td{font-weight:700;border-bottom:none;background:#f2f6fa}
     <p class="note" id="r-note"></p>
 
     <div class="priceband">
-      <b>Published ranges, honestly:</b> a monthly plan starts from ₹1.5 lakh per month; a Content Day pilot — every format recorded in one day — is about ₹1 lakh. Travel outside Bengaluru and every extra subtitle language move a plan up from there. Your exact quote arrives in one working day.
+      <b>How pricing works:</b> every video has a fixed price on a rate card we agree with you up front, so every invoice matches what was ordered. Travel outside Bengaluru is billed at actual cost, and each extra subtitle language adds to a plan. Send the plan below for an exact quote.
     </div>
   </section>
 
   <section class="contact" id="contact">
     <h2>Get the exact quote</h2>
     <p class="sub">Send this plan and we reply with pricing and a calendar slot for the first shoot. Or write to <a href="mailto:info@digitinize.com">info@digitinize.com</a>.</p>
-    <form id="leadform" class="formgrid" novalidate>
+    <form id="leadform" class="formgrid" method="post" action="mailto:info@digitinize.com" enctype="text/plain" novalidate>
+      <div class="hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="f-leave">Leave this field empty</label><input id="f-leave" name="leave_blank" tabindex="-1" autocomplete="off"></div>
       <div><label for="f-name">Your name *</label><input id="f-name" name="name" required autocomplete="name"></div>
       <div><label for="f-hosp">Hospital *</label><input id="f-hosp" name="hospital" required autocomplete="organization"></div>
       <div><label for="f-email">Work email *</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
@@ -230,6 +230,7 @@ tfoot td{font-weight:700;border-bottom:none;background:#f2f6fa}
       <div class="full"><input type="hidden" name="source" value="budget-planner"><input type="hidden" name="plan" id="f-plan">
         <button class="primary" type="submit">Send my plan</button></div>
     </form>
+    <p class="formprivacy" style="font-size:13px;color:var(--ink-soft);margin-top:10px">We use these details only to reply to you about video work. We do not add you to a mailing list and we do not share them.</p>
     <div class="formmsg" id="formmsg" role="status"></div>
   </section>
 
@@ -281,16 +282,16 @@ tfoot td{font-weight:700;border-bottom:none;background:#f2f6fa}
     var tname, tprice, tdesc;
     if (p.score <= 22){
       tname = 'Start here: the Content Day pilot';
-      tprice = 'about ₹1 lakh, one-time';
+      tprice = 'one day, priced from the rate card';
       tdesc = 'Everything on your list, recorded in a single day at your hospital: doctor bytes, reels cut from the same footage, one suite tour and any consented story. You get a month’s worth of video and a real test of the monthly rhythm before you commit to anything.';
     } else if (p.score <= 55){
       tname = 'Monthly plan';
-      tprice = 'from ₹1.5 lakh / month';
+      tprice = 'monthly, quoted on your plan';
       tdesc = 'A fixed shoot rhythm of about ' + p.days + ' day' + (p.days>1?'s':'') + ' a month with your doctors’ offices, edit flow included, first cuts in 2 working days. This is the tier most single-site and smaller multi-specialty hospitals run.';
     } else {
       tname = 'Scale plan';
       tprice = 'priced on your calendar';
-      tdesc = 'Multi-unit programmes at this volume are shaped around your hospital group’s calendar — unit rotation, travel and a wider subtitle set. Monthly plans still start from ₹1.5 lakh; the exact number for a plan this size is a one-working-day quote, not a published range.';
+      tdesc = 'Multi-unit programmes at this volume are shaped around your hospital group’s calendar — unit rotation, travel and a wider subtitle set. The exact number for a plan this size comes as a quote on your calendar.';
     }
     document.getElementById('t-name').textContent = tname;
     document.getElementById('t-price').textContent = tprice;
@@ -330,6 +331,7 @@ tfoot td{font-weight:700;border-bottom:none;background:#f2f6fa}
   document.getElementById('leadform').addEventListener('submit', function(e){
     e.preventDefault();
     var f = e.target, msg = document.getElementById('formmsg');
+    if (f.leave_blank && f.leave_blank.value){ f.reset(); return; }
     var name = f.name && f.name.value.trim();
     var email = f.email && f.email.value.trim();
     if (!name || !email || email.indexOf('@') < 1){
@@ -338,7 +340,7 @@ tfoot td{font-weight:700;border-bottom:none;background:#f2f6fa}
       return;
     }
     var data = {};
-    Array.prototype.forEach.call(f.elements, function(el){ if (el.name) data[el.name] = el.value; });
+    Array.prototype.forEach.call(f.elements, function(el){ if (el.name && el.name !== 'leave_blank') data[el.name] = el.value; });
     fetch('/api/lead', {
       method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data)
     }).then(function(r){
@@ -349,9 +351,11 @@ tfoot td{font-weight:700;border-bottom:none;background:#f2f6fa}
     }).catch(function(){
       msg.className = 'formmsg err';
       msg.textContent = 'Our form service is not reachable right now. Please email info@digitinize.com and we will pick it up.';
+      leadMailto(msg, data);
     });
   });
 })();
 </script>
+<script src="/tools/leadform.js"></script>
 </body>
 </html>

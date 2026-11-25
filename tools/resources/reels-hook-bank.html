@@ -100,7 +100,7 @@ button.primary:disabled{background:#9db4b3;cursor:not-allowed}
     <li>"The question I am asked every single day in my OPD — and the answer nobody expects." — any specialty</li>
     <li>"There is one thing patients always bring to the appointment that they should leave at home." — Gastroenterology</li>
     <li>"Why your knee pain is worse coming down stairs than going up — and what that tells me." — Orthopaedics</li>
-    <li>"The vitamin that half my patients are deficient in without knowing it." — General medicine</li>
+    <li>"The vitamin deficiency I see most often in my OPD — and the simple test for it." — General medicine</li>
     <li>"The machine in our lab that patients fear most — and why it is the gentlest one we have." — Endoscopy suite</li>
   </ul>
 </section>
@@ -108,10 +108,10 @@ button.primary:disabled{background:#9db4b3;cursor:not-allowed}
 <section class="card">
   <h2>Myth hooks — the ones that get shared in family groups</h2>
   <ul class="list">
-    <li>"Chemo means losing all your hair — no. Here is what actually happens." — Oncology</li>
-    <li>"Diabetes is caused by eating sweets — no, and the real answer is more interesting." — Endocrinology</li>
-    <li>"IVF babies are weaker — no. Let me show you the data I show worried couples." — IVF</li>
-    <li>"You should rest a bad back until it heals — actually the opposite." — Orthopaedics</li>
+    <li>"Does chemo always mean losing your hair? Here is what actually happens." — Oncology</li>
+    <li>"Is diabetes caused by eating sweets? The real answer is more interesting." — Endocrinology</li>
+    <li>"Are IVF babies weaker? What the research says, and what I tell worried couples." — IVF</li>
+    <li>"Should you rest a bad back? What a spine specialist actually advises." — Orthopaedics</li>
     <li>"Antibiotics for every fever — the habit that is quietly making infections stronger." — General</li>
   </ul>
 </section>
@@ -133,7 +133,7 @@ button.primary:disabled{background:#9db4b3;cursor:not-allowed}
   <ul class="list">
     <li>"Five signs your joint pain needs a specialist, not a painkiller." — Orthopaedics</li>
     <li>"Two minutes, once a month: the self-check every woman should know." — Breast clinic</li>
-    <li>"The ₹0 test that predicts most heart attacks — and it is not what you think." — Cardiology</li>
+    <li>"The numbers from a routine check-up that say the most about your heart." — Cardiology</li>
     <li>"When should you actually worry about a headache? A neurologist answers." — Neurology</li>
     <li>"What does a heart-healthy plate look like in an Indian kitchen?" — Cardiology / dietetics</li>
   </ul>
@@ -152,7 +152,8 @@ button.primary:disabled{background:#9db4b3;cursor:not-allowed}
   <section class="gate" id="gate">
     <h2>Get the printable version</h2>
     <p class="sub">Send the form and the print-ready guide unlocks instantly — one page, no watermark, yours to share inside your hospital. Or write to <a href="mailto:info@digitinize.com">info@digitinize.com</a>.</p>
-    <form id="leadform" class="formgrid" novalidate>
+    <form id="leadform" class="formgrid" method="post" action="mailto:info@digitinize.com" enctype="text/plain" novalidate>
+      <div class="hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="f-leave">Leave this field empty</label><input id="f-leave" name="leave_blank" tabindex="-1" autocomplete="off"></div>
       <div><label for="f-name">Your name *</label><input id="f-name" name="name" required autocomplete="name"></div>
       <div><label for="f-hosp">Hospital *</label><input id="f-hosp" name="hospital" required autocomplete="organization"></div>
       <div><label for="f-email">Work email *</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
@@ -160,6 +161,7 @@ button.primary:disabled{background:#9db4b3;cursor:not-allowed}
       <div class="full"><input type="hidden" name="source" value="resource-reels-hook-bank">
         <button class="primary" type="submit">Unlock the printable guide</button></div>
     </form>
+    <p class="formprivacy" style="font-size:13px;color:var(--ink-soft);margin-top:10px">We use these details only to reply to you about video work. We do not add you to a mailing list and we do not share them.</p>
     <div class="formmsg" id="formmsg" role="status"></div>
     <div class="no-print" style="margin-top:16px">
       <button class="primary" id="printbtn" type="button" disabled>Print / save as PDF</button>
@@ -176,6 +178,7 @@ button.primary:disabled{background:#9db4b3;cursor:not-allowed}
   document.getElementById('leadform').addEventListener('submit', function(e){
     e.preventDefault();
     var f = e.target, msg = document.getElementById('formmsg');
+    if (f.leave_blank && f.leave_blank.value){ f.reset(); return; }
     var name = f.name && f.name.value.trim();
     var email = f.email && f.email.value.trim();
     if (!name || !email || email.indexOf('@') < 1){
@@ -184,7 +187,7 @@ button.primary:disabled{background:#9db4b3;cursor:not-allowed}
       return;
     }
     var data = {};
-    Array.prototype.forEach.call(f.elements, function(el){ if (el.name) data[el.name] = el.value; });
+    Array.prototype.forEach.call(f.elements, function(el){ if (el.name && el.name !== 'leave_blank') data[el.name] = el.value; });
     fetch('/api/lead', {
       method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data)
     }).then(function(r){
@@ -192,6 +195,7 @@ button.primary:disabled{background:#9db4b3;cursor:not-allowed}
       unlocked();
     }).catch(function(){
       unlocked('Our form service is not reachable right now — the guide is unlocked below. Please also email info@digitinize.com so we can send the updates.');
+      leadMailto(msg, data);
     });
     function unlocked(text){
       msg.className = 'formmsg ok';
@@ -205,5 +209,6 @@ button.primary:disabled{background:#9db4b3;cursor:not-allowed}
   pb.addEventListener('click', function(){ if (!pb.disabled) window.print(); });
 })();
 </script>
+<script src="/tools/leadform.js"></script>
 </body>
 </html>

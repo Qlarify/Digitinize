@@ -172,14 +172,15 @@ tfoot td{font-weight:700;border-bottom:none;background:#f2f6fa}
     <p class="note" id="plannote"></p>
 
     <div class="priceband">
-      <b>Retainers like this start from ₹1.5 lakh per month.</b> The exact number depends on shoot days, travel and how many languages you need subtitles in. Send the plan below and we will price yours in one working day.
+      <b>Every video has a fixed price on an agreed rate card.</b> A plan like this depends on shoot days, travel and how many languages you need subtitles in. Send the plan below for an exact quote.
     </div>
   </section>
 
   <section class="contact" id="contact">
     <h2>Send this plan to us</h2>
     <p class="sub">We will reply with a quote and a calendar slot for your first shoot. Or write to <a href="mailto:info@digitinize.com">info@digitinize.com</a>.</p>
-    <form id="leadform" class="formgrid" novalidate>
+    <form id="leadform" class="formgrid" method="post" action="mailto:info@digitinize.com" enctype="text/plain" novalidate>
+      <div class="hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="f-leave">Leave this field empty</label><input id="f-leave" name="leave_blank" tabindex="-1" autocomplete="off"></div>
       <div><label for="f-name">Your name *</label><input id="f-name" name="name" required autocomplete="name"></div>
       <div><label for="f-hosp">Hospital *</label><input id="f-hosp" name="hospital" required autocomplete="organization"></div>
       <div><label for="f-role">Your role</label><input id="f-role" name="role" placeholder="Marketing head / Brand manager" autocomplete="job-title"></div>
@@ -190,6 +191,7 @@ tfoot td{font-weight:700;border-bottom:none;background:#f2f6fa}
       <div class="full"><input type="hidden" name="source" value="content-plan-calculator"><input type="hidden" name="plan" id="f-plan">
         <button class="primary" type="submit">Send my plan</button></div>
     </form>
+    <p class="formprivacy" style="font-size:13px;color:var(--ink-soft);margin-top:10px">We use these details only to reply to you about video work. We do not add you to a mailing list and we do not share them.</p>
     <div class="formmsg" id="formmsg" role="status"></div>
   </section>
 
@@ -305,6 +307,7 @@ tfoot td{font-weight:700;border-bottom:none;background:#f2f6fa}
   document.getElementById('leadform').addEventListener('submit', function(e){
     e.preventDefault();
     var f = e.target, msg = document.getElementById('formmsg');
+    if (f.leave_blank && f.leave_blank.value){ f.reset(); return; }
     var name = f.name && f.name.value.trim();
     var email = f.email && f.email.value.trim();
     if (!name || !email || email.indexOf('@') < 1){
@@ -314,7 +317,7 @@ tfoot td{font-weight:700;border-bottom:none;background:#f2f6fa}
     }
     var data = {};
     Array.prototype.forEach.call(f.elements, function(el){
-      if (el.name) data[el.name] = el.value;
+      if (el.name && el.name !== 'leave_blank') data[el.name] = el.value;
     });
     fetch('/api/lead', {
       method:'POST',
@@ -328,9 +331,11 @@ tfoot td{font-weight:700;border-bottom:none;background:#f2f6fa}
     }).catch(function(){
       msg.className = 'formmsg err';
       msg.textContent = 'Our form service is not reachable right now. Please email your plan to info@digitinize.com and we will pick it up.';
+      leadMailto(msg, data);
     });
   });
 })();
 </script>
+<script src="/tools/leadform.js"></script>
 </body>
 </html>

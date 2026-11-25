@@ -73,7 +73,7 @@ button.primary:hover{background:var(--accent-dark)}
       "name": "Is an embryology lab safe to film?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "With the lab director's rules: no patient material in identifiable frame, no compromising the sterile field, staff faces with consent. The resulting film is every centre's most-watched asset."
+        "text": "With the lab director's rules: no patient material in identifiable frame, no compromising the sterile field, staff faces with consent. It shows the care behind the process."
       }
     },
     {
@@ -138,12 +138,12 @@ button.primary:hover{background:var(--accent-dark)}
   <section class="card">
     <h2>What video works for IVF and fertility</h2>
     <p class="hint">Formats we produce for IVF and fertility departments, with the reason each one earns its place.</p>
-    <div class="vlist"><div class="vitem"><h3>The first consultation, explained</h3><p>Fifteen minutes that couples fear more than the treatment. A fertility specialist describing exactly what happens removes the fear that delays booking.</p></div>
+    <div class="vlist"><div class="vitem"><h3>The first consultation, explained</h3><p>Fifteen minutes that couples fear more than the treatment. A fertility specialist describing exactly what happens takes the mystery out of the first visit.</p></div>
 <div class="vitem"><h3>Fertility myths, answered once and for all</h3><p>"IVF babies are weaker", "rest for three months after", "it always fails the first time" — a specialist calmly clearing the field.</p></div>
 <div class="vitem"><h3>What actually affects your chances</h3><p>Age, AMH, weight, smoking, timing — honest numbers without false hope. Honesty is the differentiator in this specialty, and video is where it shows.</p></div>
-<div class="vitem"><h3>Male-factor fertility film</h3><p>Half the story, almost never spoken. A urologist-and-andrologist segment normalises the conversation that couples avoid.</p></div>
+<div class="vitem"><h3>Male-factor fertility film</h3><p>Often half the story, rarely spoken. A urologist-and-andrologist segment normalises the conversation that couples avoid.</p></div>
 <div class="vitem"><h3>Egg freezing: the honest explainer</h3><p>For the career-aged audience that searches quietly. Who it works for, what it costs in time, what it cannot promise.</p></div>
-<div class="vitem"><h3>Embryology lab tour</h3><p>Where the fragile work happens: micro-injection b-roll, the grading screens, the cryo tanks. The most powerful trust asset a fertility centre can own.</p></div></div>
+<div class="vitem"><h3>Embryology lab tour</h3><p>Where the fragile work happens: micro-injection b-roll, the grading screens, the cryo tanks. A strong trust film for a fertility centre.</p></div></div>
   </section>
 
   <section class="card">
@@ -161,7 +161,7 @@ button.primary:hover{background:var(--accent-dark)}
 
   <section class="card">
     <h2>Questions IVF and fertility teams ask us</h2>
-    <details><summary>Is an embryology lab safe to film?</summary><p>With the lab director's rules: no patient material in identifiable frame, no compromising the sterile field, staff faces with consent. The resulting film is every centre's most-watched asset.</p></details>
+    <details><summary>Is an embryology lab safe to film?</summary><p>With the lab director's rules: no patient material in identifiable frame, no compromising the sterile field, staff faces with consent. It shows the care behind the process.</p></details>
 <details><summary>Success-rate videos — risky?</summary><p>We only use numbers your medical team approves, framed per regulatory guidance, no comparisons, no guarantees. Honest ranges outperform inflated claims with exactly the patients you want.</p></details>
 <details><summary>Will couples agree to testimonials?</summary><p>Many will — with identity controls: first names, voice-only options, filmed with their own counsellor present. One story carries a page; you need not flood it.</p></details>
 <details><summary>How does video help against aggregator platforms?</summary><p>Aggregators sell price. You sell trust and process — and only your own video can carry the embryologist's face saying "this is how we handle your embryos."</p></details>
@@ -172,7 +172,8 @@ button.primary:hover{background:var(--accent-dark)}
   <section class="contact" id="contact">
     <h2>Plan IVF and fertility video with us</h2>
     <p class="sub">We reply with a topic sheet for your department and a calendar slot for the first shoot. Or write to <a href="mailto:info@digitinize.com">info@digitinize.com</a>.</p>
-    <form id="leadform" class="formgrid" novalidate>
+    <form id="leadform" class="formgrid" method="post" action="mailto:info@digitinize.com" enctype="text/plain" novalidate>
+      <div class="hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="f-leave">Leave this field empty</label><input id="f-leave" name="leave_blank" tabindex="-1" autocomplete="off"></div>
       <div><label for="f-name">Your name *</label><input id="f-name" name="name" required autocomplete="name"></div>
       <div><label for="f-hosp">Hospital *</label><input id="f-hosp" name="hospital" required autocomplete="organization"></div>
       <div><label for="f-email">Work email *</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
@@ -181,6 +182,7 @@ button.primary:hover{background:var(--accent-dark)}
       <div class="full"><input type="hidden" name="source" value="landing-ivf"><input type="hidden" name="specialty" value="IVF &amp; Fertility">
         <button class="primary" type="submit">Send the request</button></div>
     </form>
+    <p class="formprivacy" style="font-size:13px;color:var(--ink-soft);margin-top:10px">We use these details only to reply to you about video work. We do not add you to a mailing list and we do not share them.</p>
     <div class="formmsg" id="formmsg" role="status"></div>
   </section>
 
@@ -194,6 +196,7 @@ button.primary:hover{background:var(--accent-dark)}
   document.getElementById('leadform').addEventListener('submit', function(e){
     e.preventDefault();
     var f = e.target, msg = document.getElementById('formmsg');
+    if (f.leave_blank && f.leave_blank.value){ f.reset(); return; }
     var name = f.name && f.name.value.trim();
     var email = f.email && f.email.value.trim();
     if (!name || !email || email.indexOf('@') < 1){
@@ -202,7 +205,7 @@ button.primary:hover{background:var(--accent-dark)}
       return;
     }
     var data = {};
-    Array.prototype.forEach.call(f.elements, function(el){ if (el.name) data[el.name] = el.value; });
+    Array.prototype.forEach.call(f.elements, function(el){ if (el.name && el.name !== 'leave_blank') data[el.name] = el.value; });
     fetch('/api/lead', {
       method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data)
     }).then(function(r){
@@ -213,9 +216,11 @@ button.primary:hover{background:var(--accent-dark)}
     }).catch(function(){
       msg.className = 'formmsg err';
       msg.textContent = 'Our form service is not reachable right now. Please email info@digitinize.com and we will pick it up.';
+      leadMailto(msg, data);
     });
   });
 })();
 </script>
+<script src="/tools/leadform.js"></script>
 </body>
 </html>

@@ -138,11 +138,11 @@ button.primary:hover{background:var(--accent-dark)}
   <section class="card">
     <h2>What video works for oncology</h2>
     <p class="hint">Formats we produce for oncology departments, with the reason each one earns its place.</p>
-    <div class="vlist"><div class="vitem"><h3>Screening-schedule explainer</h3><p>Who needs which test at which age, in one calm minute. Screening videos fill camps and catch cancers early — the outcome story every oncology department wants on record.</p></div>
-<div class="vitem"><h3>Chemotherapy myths vs facts</h3><p>A medical oncologist, unhurried, dismantling the three myths every family arrives with: hair, infection risk, "it's a last resort".</p></div>
-<div class="vitem"><h3>Day-care chemotherapy suite tour</h3><p>Show the recliners, the nurses, the tea, the four-hour rhythm. Patients who have seen the suite arrive less frightened and miss fewer cycles.</p></div>
-<div class="vitem"><h3>Patient journey film</h3><p>From biopsy fear to treatment to the one-year follow-up. Consented survivor stories are the most-watched videos on any oncology page.</p></div>
-<div class="vitem"><h3>Breast-lump clinic walk-through</h3><p>From self-examination to FNAC in one film. Screening numbers move most when the route is familiar before the appointment.</p></div>
+    <div class="vlist"><div class="vitem"><h3>Screening-schedule explainer</h3><p>Who needs which test at which age, in one calm minute. Screening videos help people know when to get checked.</p></div>
+<div class="vitem"><h3>Chemotherapy questions, answered</h3><p>A medical oncologist, unhurried, answering the three worries every family arrives with: hair, infection risk, "is it a last resort?".</p></div>
+<div class="vitem"><h3>Day-care chemotherapy suite tour</h3><p>Show the recliners, the nurses, the tea, the four-hour rhythm. Seeing it first makes the first visit less frightening.</p></div>
+<div class="vitem"><h3>Patient journey film</h3><p>From biopsy fear to treatment to the one-year follow-up. Filmed only with written consent, and only as the patient wants it told.</p></div>
+<div class="vitem"><h3>Breast-lump clinic walk-through</h3><p>From self-examination to FNAC in one film. Knowing the route makes the first appointment easier to book.</p></div>
 <div class="vitem"><h3>Multidisciplinary tumour-board explainer</h3><p>"Your case is discussed by a team, not one doctor" — trust made visible in ninety seconds.</p></div></div>
   </section>
 
@@ -172,7 +172,8 @@ button.primary:hover{background:var(--accent-dark)}
   <section class="contact" id="contact">
     <h2>Plan oncology video with us</h2>
     <p class="sub">We reply with a topic sheet for your department and a calendar slot for the first shoot. Or write to <a href="mailto:info@digitinize.com">info@digitinize.com</a>.</p>
-    <form id="leadform" class="formgrid" novalidate>
+    <form id="leadform" class="formgrid" method="post" action="mailto:info@digitinize.com" enctype="text/plain" novalidate>
+      <div class="hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="f-leave">Leave this field empty</label><input id="f-leave" name="leave_blank" tabindex="-1" autocomplete="off"></div>
       <div><label for="f-name">Your name *</label><input id="f-name" name="name" required autocomplete="name"></div>
       <div><label for="f-hosp">Hospital *</label><input id="f-hosp" name="hospital" required autocomplete="organization"></div>
       <div><label for="f-email">Work email *</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
@@ -181,6 +182,7 @@ button.primary:hover{background:var(--accent-dark)}
       <div class="full"><input type="hidden" name="source" value="landing-oncology"><input type="hidden" name="specialty" value="Oncology">
         <button class="primary" type="submit">Send the request</button></div>
     </form>
+    <p class="formprivacy" style="font-size:13px;color:var(--ink-soft);margin-top:10px">We use these details only to reply to you about video work. We do not add you to a mailing list and we do not share them.</p>
     <div class="formmsg" id="formmsg" role="status"></div>
   </section>
 
@@ -194,6 +196,7 @@ button.primary:hover{background:var(--accent-dark)}
   document.getElementById('leadform').addEventListener('submit', function(e){
     e.preventDefault();
     var f = e.target, msg = document.getElementById('formmsg');
+    if (f.leave_blank && f.leave_blank.value){ f.reset(); return; }
     var name = f.name && f.name.value.trim();
     var email = f.email && f.email.value.trim();
     if (!name || !email || email.indexOf('@') < 1){
@@ -202,7 +205,7 @@ button.primary:hover{background:var(--accent-dark)}
       return;
     }
     var data = {};
-    Array.prototype.forEach.call(f.elements, function(el){ if (el.name) data[el.name] = el.value; });
+    Array.prototype.forEach.call(f.elements, function(el){ if (el.name && el.name !== 'leave_blank') data[el.name] = el.value; });
     fetch('/api/lead', {
       method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data)
     }).then(function(r){
@@ -213,9 +216,11 @@ button.primary:hover{background:var(--accent-dark)}
     }).catch(function(){
       msg.className = 'formmsg err';
       msg.textContent = 'Our form service is not reachable right now. Please email info@digitinize.com and we will pick it up.';
+      leadMailto(msg, data);
     });
   });
 })();
 </script>
+<script src="/tools/leadform.js"></script>
 </body>
 </html>

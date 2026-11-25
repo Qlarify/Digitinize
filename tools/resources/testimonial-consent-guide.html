@@ -129,7 +129,8 @@ button.primary:disabled{background:#9db4b3;cursor:not-allowed}
   <section class="gate" id="gate">
     <h2>Get the printable version</h2>
     <p class="sub">Send the form and the print-ready guide unlocks instantly — one page, no watermark, yours to share inside your hospital. Or write to <a href="mailto:info@digitinize.com">info@digitinize.com</a>.</p>
-    <form id="leadform" class="formgrid" novalidate>
+    <form id="leadform" class="formgrid" method="post" action="mailto:info@digitinize.com" enctype="text/plain" novalidate>
+      <div class="hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="f-leave">Leave this field empty</label><input id="f-leave" name="leave_blank" tabindex="-1" autocomplete="off"></div>
       <div><label for="f-name">Your name *</label><input id="f-name" name="name" required autocomplete="name"></div>
       <div><label for="f-hosp">Hospital *</label><input id="f-hosp" name="hospital" required autocomplete="organization"></div>
       <div><label for="f-email">Work email *</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
@@ -137,6 +138,7 @@ button.primary:disabled{background:#9db4b3;cursor:not-allowed}
       <div class="full"><input type="hidden" name="source" value="resource-testimonial-consent-guide">
         <button class="primary" type="submit">Unlock the printable guide</button></div>
     </form>
+    <p class="formprivacy" style="font-size:13px;color:var(--ink-soft);margin-top:10px">We use these details only to reply to you about video work. We do not add you to a mailing list and we do not share them.</p>
     <div class="formmsg" id="formmsg" role="status"></div>
     <div class="no-print" style="margin-top:16px">
       <button class="primary" id="printbtn" type="button" disabled>Print / save as PDF</button>
@@ -153,6 +155,7 @@ button.primary:disabled{background:#9db4b3;cursor:not-allowed}
   document.getElementById('leadform').addEventListener('submit', function(e){
     e.preventDefault();
     var f = e.target, msg = document.getElementById('formmsg');
+    if (f.leave_blank && f.leave_blank.value){ f.reset(); return; }
     var name = f.name && f.name.value.trim();
     var email = f.email && f.email.value.trim();
     if (!name || !email || email.indexOf('@') < 1){
@@ -161,7 +164,7 @@ button.primary:disabled{background:#9db4b3;cursor:not-allowed}
       return;
     }
     var data = {};
-    Array.prototype.forEach.call(f.elements, function(el){ if (el.name) data[el.name] = el.value; });
+    Array.prototype.forEach.call(f.elements, function(el){ if (el.name && el.name !== 'leave_blank') data[el.name] = el.value; });
     fetch('/api/lead', {
       method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data)
     }).then(function(r){
@@ -169,6 +172,7 @@ button.primary:disabled{background:#9db4b3;cursor:not-allowed}
       unlocked();
     }).catch(function(){
       unlocked('Our form service is not reachable right now — the guide is unlocked below. Please also email info@digitinize.com so we can send the updates.');
+      leadMailto(msg, data);
     });
     function unlocked(text){
       msg.className = 'formmsg ok';
@@ -182,5 +186,6 @@ button.primary:disabled{background:#9db4b3;cursor:not-allowed}
   pb.addEventListener('click', function(){ if (!pb.disabled) window.print(); });
 })();
 </script>
+<script src="/tools/leadform.js"></script>
 </body>
 </html>

@@ -81,7 +81,7 @@ button.primary:hover{background:var(--accent-dark)}
       "name": "Do parents actually choose hospitals from video?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "They shortlist from referrals, then check the hospital online — and the paediatrics page is where they linger. Video keeps their attention longest of anything on it."
+        "text": "They shortlist from referrals, then check the hospital online — and the paediatrics page is where they linger. A clear video helps them understand the unit before they visit."
       }
     },
     {
@@ -89,7 +89,7 @@ button.primary:hover{background:var(--accent-dark)}
       "name": "Is a NICU tour wise? It can look frightening?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Filmed properly — calm staff, warmth, competence — it reassures exactly the families who need the unit, and it is the page's most forwarded film after the fever reel."
+        "text": "Filmed properly — calm staff, warmth, competence — it reassures exactly the families who need the unit."
       }
     },
     {
@@ -97,7 +97,7 @@ button.primary:hover{background:var(--accent-dark)}
       "name": "Can our senior paediatricians spare the time?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A fixed monthly half-hour yields three to four videos. The fever and vaccination topics do half your paediatrics search traffic alone."
+        "text": "A fixed monthly half-hour yields three to four videos. Fever and vaccination are good topics to start with."
       }
     },
     {
@@ -138,9 +138,9 @@ button.primary:hover{background:var(--accent-dark)}
   <section class="card">
     <h2>What video works for paediatrics</h2>
     <p class="hint">Formats we produce for paediatrics departments, with the reason each one earns its place.</p>
-    <div class="vlist"><div class="vitem"><h3>Fever: when to worry, when to wait</h3><p>The single most-watched paediatrics video in any city. A paediatrician giving parents a calm rule book for the 2 a.m. decision.</p></div>
+    <div class="vlist"><div class="vitem"><h3>Fever: when to worry, when to wait</h3><p>One of the questions parents ask most. A paediatrician giving parents a calm rule book for the 2 a.m. decision.</p></div>
 <div class="vitem"><h3>Vaccination timeline explained</h3><p>Every visit, every shot, every "why" — the schedule that parents screenshot and keep.</p></div>
-<div class="vitem"><h3>Newborn care: the first forty days</h3><p>Bathing, feeding, sleeping, danger signs. The video new parents in your catchment share in family groups.</p></div>
+<div class="vitem"><h3>Newborn care: the first forty days</h3><p>Bathing, feeding, sleeping, danger signs. A video new parents keep and share.</p></div>
 <div class="vitem"><h3>NICU tour for anxious parents</h3><p>For parents with a baby in the unit — and for the ones who might need it. Filmed with care, faces of staff, no babies identifiable without consent.</p></div>
 <div class="vitem"><h3>Growth and development milestones</h3><p>What a two-year-old should do, and when to seek help. Screening-friendly, share-friendly, referral-friendly.</p></div>
 <div class="vitem"><h3>Children's emergency walk-through</h3><p>Where to come, what to bring, who will see your child first. Panic is a poor navigator; a familiar video is a good one.</p></div></div>
@@ -162,9 +162,9 @@ button.primary:hover{background:var(--accent-dark)}
   <section class="card">
     <h2>Questions paediatrics teams ask us</h2>
     <details><summary>How do you film around children ethically?</summary><p>Faces only with a parent's signed consent; many shots use hands, backs and toys. The NICU is filmed to the unit head's rules, and we never stage distress.</p></details>
-<details><summary>Do parents actually choose hospitals from video?</summary><p>They shortlist from referrals, then check the hospital online — and the paediatrics page is where they linger. Video keeps their attention longest of anything on it.</p></details>
-<details><summary>Is a NICU tour wise? It can look frightening?</summary><p>Filmed properly — calm staff, warmth, competence — it reassures exactly the families who need the unit, and it is the page's most forwarded film after the fever reel.</p></details>
-<details><summary>Can our senior paediatricians spare the time?</summary><p>A fixed monthly half-hour yields three to four videos. The fever and vaccination topics do half your paediatrics search traffic alone.</p></details>
+<details><summary>Do parents actually choose hospitals from video?</summary><p>They shortlist from referrals, then check the hospital online — and the paediatrics page is where they linger. A clear video helps them understand the unit before they visit.</p></details>
+<details><summary>Is a NICU tour wise? It can look frightening?</summary><p>Filmed properly — calm staff, warmth, competence — it reassures exactly the families who need the unit.</p></details>
+<details><summary>Can our senior paediatricians spare the time?</summary><p>A fixed monthly half-hour yields three to four videos. Fever and vaccination are good topics to start with.</p></details>
 <details><summary>Languages?</summary><p>English plus Kannada and Hindi minimum; for paediatrics we often add Tamil and Telugu. Parents share videos in their own language most.</p></details>
 <details><summary>Turnaround?</summary><p>First cut in two working days, up to three revision rounds. Vaccination-drive items get same-week delivery.</p></details>
   </section>
@@ -172,7 +172,8 @@ button.primary:hover{background:var(--accent-dark)}
   <section class="contact" id="contact">
     <h2>Plan paediatrics video with us</h2>
     <p class="sub">We reply with a topic sheet for your department and a calendar slot for the first shoot. Or write to <a href="mailto:info@digitinize.com">info@digitinize.com</a>.</p>
-    <form id="leadform" class="formgrid" novalidate>
+    <form id="leadform" class="formgrid" method="post" action="mailto:info@digitinize.com" enctype="text/plain" novalidate>
+      <div class="hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="f-leave">Leave this field empty</label><input id="f-leave" name="leave_blank" tabindex="-1" autocomplete="off"></div>
       <div><label for="f-name">Your name *</label><input id="f-name" name="name" required autocomplete="name"></div>
       <div><label for="f-hosp">Hospital *</label><input id="f-hosp" name="hospital" required autocomplete="organization"></div>
       <div><label for="f-email">Work email *</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
@@ -181,6 +182,7 @@ button.primary:hover{background:var(--accent-dark)}
       <div class="full"><input type="hidden" name="source" value="landing-paediatrics"><input type="hidden" name="specialty" value="Paediatrics">
         <button class="primary" type="submit">Send the request</button></div>
     </form>
+    <p class="formprivacy" style="font-size:13px;color:var(--ink-soft);margin-top:10px">We use these details only to reply to you about video work. We do not add you to a mailing list and we do not share them.</p>
     <div class="formmsg" id="formmsg" role="status"></div>
   </section>
 
@@ -194,6 +196,7 @@ button.primary:hover{background:var(--accent-dark)}
   document.getElementById('leadform').addEventListener('submit', function(e){
     e.preventDefault();
     var f = e.target, msg = document.getElementById('formmsg');
+    if (f.leave_blank && f.leave_blank.value){ f.reset(); return; }
     var name = f.name && f.name.value.trim();
     var email = f.email && f.email.value.trim();
     if (!name || !email || email.indexOf('@') < 1){
@@ -202,7 +205,7 @@ button.primary:hover{background:var(--accent-dark)}
       return;
     }
     var data = {};
-    Array.prototype.forEach.call(f.elements, function(el){ if (el.name) data[el.name] = el.value; });
+    Array.prototype.forEach.call(f.elements, function(el){ if (el.name && el.name !== 'leave_blank') data[el.name] = el.value; });
     fetch('/api/lead', {
       method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data)
     }).then(function(r){
@@ -213,9 +216,11 @@ button.primary:hover{background:var(--accent-dark)}
     }).catch(function(){
       msg.className = 'formmsg err';
       msg.textContent = 'Our form service is not reachable right now. Please email info@digitinize.com and we will pick it up.';
+      leadMailto(msg, data);
     });
   });
 })();
 </script>
+<script src="/tools/leadform.js"></script>
 </body>
 </html>
