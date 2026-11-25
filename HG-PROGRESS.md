@@ -21,8 +21,9 @@ Loop 4 of 5 (his "All five", 26-11-2026). Branch only; not merged, not deployed,
    audio-only/video-only alternatives; NHS England's ask/record/flag/share/act/review workflow; clearly labelled production
    recommendations for captions, transcripts, plain language, approval and publishing. Four primary sources are linked in-page.
    The page uses the hardened mailto POST form, hidden `leave_blank` honeypot, privacy line, `/tools/leadform.js` fallback and a
-   gated print button. Linked the guide from both indexes and added a sitemap URL. Removed the named-client footnote from the two
-   touched indexes so this change adds no client name. Branch only; not merged, not deployed, not pushed.
+   gated print button. Linked the guide from both indexes and added a sitemap URL. Browser verification: no mobile overflow or
+   console errors; the prefilled-email fallback and print unlock work. Existing approved footnotes left unchanged.
+   Branch only; not merged, not deployed, not pushed.
 
 ## Open for him
 - "We reply within one working day" stays in the thank-you text: not a D-0120 term. Keep or drop?
