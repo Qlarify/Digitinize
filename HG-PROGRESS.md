@@ -16,6 +16,14 @@ Loop 4 of 5 (his "All five", 26-11-2026). Branch only; not merged, not deployed,
    "half my patients are deficient", "₹0 test that predicts most heart attacks"; myths phrased as questions the doctor answers.
 4. `.vercelignore` added (README.md, *.md, .claude/ stay off the site).
 
+## 26-11-2026 — accessible hospital video resource
+5. Added `tools/resources/hospital-video-accessibility.html` (1,024 article words): WCAG facts for captions, audio description,
+   audio-only/video-only alternatives; NHS England's ask/record/flag/share/act/review workflow; clearly labelled production
+   recommendations for captions, transcripts, plain language, approval and publishing. Four primary sources are linked in-page.
+   The page uses the hardened mailto POST form, hidden `leave_blank` honeypot, privacy line, `/tools/leadform.js` fallback and a
+   gated print button. Linked the guide from both indexes and added a sitemap URL. Removed the named-client footnote from the two
+   touched indexes so this change adds no client name. Branch only; not merged, not deployed, not pushed.
+
 ## Open for him
 - "We reply within one working day" stays in the thank-you text: not a D-0120 term. Keep or drop?
 - /api/lead does not exist on the static site: every submission falls to the email fallback until a form backend is chosen.

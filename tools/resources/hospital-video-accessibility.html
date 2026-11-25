@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessible hospital video: captions, transcripts and plain-language checklists | Digitinize Creative</title>
+<meta name="description" content="A practical guide to accessible hospital video: what WCAG requires for captions, transcripts and audio description, how the NHS Accessible Information Standard works, and a plain-language publishing checklist.">
+<link rel="canonical" href="https://digitinize.com/tools/resources/hospital-video-accessibility">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Accessible hospital video: captions, transcripts and plain-language checklists",
+  "description": "A practical guide to accessible hospital video, with standards facts and recommendations for captions, transcripts, audio description and plain language.",
+  "datePublished": "2026-11-26",
+  "dateModified": "2026-11-26",
+  "inLanguage": "en",
+  "author": {"@type": "Organization", "name": "Digitinize Creative"},
+  "publisher": {"@type": "Organization", "name": "Digitinize Creative"},
+  "mainEntityOfPage": "https://digitinize.com/tools/resources/hospital-video-accessibility"
+}
+</script>
+<style>
+:root{--ink:#12233b;--ink-soft:#3d5270;--paper:#f7f9fc;--card:#ffffff;--line:#dce4ef;--accent:#0d6e6e;--accent-dark:#095a5a;--gold:#c8a24a;--focus:#9a3d00}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper)}
+a{color:var(--accent-dark);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-80px;background:var(--card);color:var(--ink);padding:10px 14px;border:2px solid var(--accent);border-radius:8px;z-index:10}
+.skip:focus{top:12px}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.site{background:var(--card);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px;gap:16px}
+.brand{font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand span{color:var(--accent)}
+header.site nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px 18px}
+header.site nav a{color:var(--ink-soft);text-decoration:none;font-size:14px}
+header.site nav a:hover{color:var(--accent-dark);text-decoration:underline}
+.page-head{padding:44px 0 8px}
+.kicker{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 8px}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.18;margin:0 0 12px;text-wrap:balance}
+.lede{color:var(--ink-soft);max-width:700px;margin:0 0 24px}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;margin-bottom:22px}
+section.card>h2{font-size:22px;line-height:1.3;margin:0 0 8px}
+section.card>p.hint{color:var(--ink-soft);font-size:14px;margin:0 0 18px}
+section.card p{font-size:15px}
+h3.sub{font-size:17px;margin:24px 0 8px}
+ul.list,ol.list{padding-left:22px;font-size:15px;margin:0 0 14px}
+ul.list li,ol.list li{margin-bottom:9px;padding-left:3px}
+.example{border-left:4px solid var(--accent);background:#eef6f6;border-radius:0 10px 10px 0;padding:14px 16px;margin:16px 0}
+.example p{margin:0 0 8px}
+.example p:last-child{margin-bottom:0}
+.note{border-left:4px solid var(--gold);background:#fbf6ec;border-radius:0 10px 10px 0;padding:13px 16px;font-size:14px;margin:16px 0 0}
+.sources li{margin-bottom:10px}
+.sources a{overflow-wrap:anywhere}
+.gate{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;margin-bottom:22px}
+.gate h2{margin:0 0 6px;font-size:20px}
+.gate p.sub{color:var(--ink-soft);font-size:14px;margin:0 0 16px}
+button.primary{background:var(--accent);color:#fff;border:none;border-radius:10px;padding:13px 22px;font-size:16px;font-weight:700;cursor:pointer}
+button.primary:hover{background:var(--accent-dark)}
+button.primary:disabled{background:#789695;color:#fff;cursor:not-allowed}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.formgrid .full{grid-column:1/-1}
+.formgrid label{font-weight:600;font-size:14px;display:block;margin-bottom:5px}
+.formgrid input{width:100%;padding:11px 12px;border:1px solid #8799af;border-radius:9px;font-size:16px;font-family:inherit;color:var(--ink);background:#fff}
+.formmsg{margin-top:12px;font-size:15px;display:none;padding:11px 14px;border-radius:9px}
+.formmsg.ok{display:block;background:#eef7f6;color:var(--accent-dark);border:1px solid #cfe6e4}
+.formmsg.err{display:block;background:#fdeeea;color:#8c3a1e;border:1px solid #f2cfc5}
+.formprivacy{font-size:13px;color:var(--ink-soft);margin:10px 0 0}
+.gatenote{font-size:13px;color:var(--ink-soft);margin:10px 0 0}
+.footnote{color:var(--ink-soft);font-size:13px;padding:8px 0 34px}
+footer.site{border-top:1px solid var(--line);background:var(--card)}
+footer.site p{color:var(--ink-soft);font-size:14px;padding:0 0 30px;margin:0}
+@media (max-width:640px){header.site .wrap{align-items:flex-start;flex-direction:column}.formgrid{grid-template-columns:1fr}section.card{padding:22px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto !important}}
+@media print{
+  body{background:#fff;font-size:11pt}
+  .skip,header.site,.no-print,footer.site,.footnote,.gate{display:none !important}
+  .wrap{max-width:none;padding:0}
+  .page-head{padding:0 0 12pt}
+  h1{font-size:24pt}
+  section.card{border:none;border-radius:0;padding:0;margin:0 0 16pt;break-inside:avoid}
+  section.card>h2{font-size:16pt}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the guide</a>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/">Digitinize <span>Creative</span></a>
+    <nav aria-label="Main navigation"><a href="/tools/resources">Resources</a><a href="/tools">Planning</a><a href="/#contact">Contact</a></nav>
+  </div>
+</header>
+<main class="wrap" id="main">
+  <div class="page-head">
+    <p class="kicker">Accessible hospital video</p>
+    <h1 id="guide-title">Accessible hospital video: captions, transcripts and plain-language checklists</h1>
+    <p class="lede">Accessibility starts in the brief, not after the edit. Captions carry the audio. Transcripts make audio content available as text. Plain language helps people understand the message. Use this guide to plan all three before you record.</p>
+  </div>
+
+  <article aria-labelledby="guide-title">
+    <section class="card">
+      <h2>What the standards require</h2>
+      <p class="hint">Standards facts, not production recommendations.</p>
+      <ul class="list">
+        <li><b>Captions for video with sound.</b> W3C WCAG 2.2 success criterion 1.2.2, Level A, requires captions for prerecorded audio in synchronized media, unless the media is a clearly labelled alternative for text. Captions include dialogue, speaker identification and meaningful non-speech audio.</li>
+        <li><b>Audio description for unspoken visual information.</b> Success criterion 1.2.5, Level AA, requires audio description for prerecorded video in synchronized media. W3C explains that a separate description is not needed when the existing audio already conveys all important visual information.</li>
+        <li><b>An equivalent for audio-only or silent video.</b> Success criterion 1.2.1, Level A, requires an equivalent alternative for prerecorded audio-only content. For prerecorded video-only content, it requires an equivalent alternative or an audio track. A transcript can meet the text-alternative need for an audio-only recording.</li>
+        <li><b>Ask, record and act on communication needs.</b> NHS England's Accessible Information Standard sets six steps: ask, record, flag, share, act and review. It applies to NHS and adult social care providers in England. It concerns information and communication needs across care, not only video.</li>
+      </ul>
+      <p>A transcript remains useful for a video with sound, but it does not replace captions at Level A or audio description at Level AA. Confirm the standard, legal duties and publishing policy that apply to your organisation.</p>
+    </section>
+
+    <section class="card">
+      <h2>Practical checklist: captions</h2>
+      <p class="hint">Recommendations for hospital marketing and production teams.</p>
+      <ul class="list">
+        <li><b>Start from the approved script, then check the final edit.</b> Spoken words change during recording. Compare the captions with the audio people will actually hear.</li>
+        <li><b>Identify speakers when the picture or voice does not make this clear.</b> Use a consistent name or role, such as “Physiotherapist:”. Do not guess a speaker's identity.</li>
+        <li><b>Include sound that carries meaning.</b> An alarm, applause or a door opening may need a caption. Background music needs a cue when it matters to the message.</li>
+        <li><b>Keep captions readable and clear of essential graphics.</b> Break lines at natural phrases. Allow enough time to read each caption. Move captions if they cover a name, instruction or sign-language interpreter.</li>
+        <li><b>Review twice.</b> Watch with the sound off to test meaning and timing. Then listen without looking to check that the captions have not changed the spoken message.</li>
+      </ul>
+      <div class="example">
+        <p><b>Dialogue only:</b> “Bring your appointment letter.”</p>
+        <p><b>Complete caption sequence:</b> “[Reception door opens] Bring your appointment letter.” The sound cue appears only when it is relevant.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Practical checklist: transcripts</h2>
+      <p class="hint">Recommendations, with a clear limit on what text alone can convey.</p>
+      <ul class="list">
+        <li><b>Publish the transcript beside the video.</b> Use accessible webpage text with headings and meaningful links. Do not offer only an image of text or a scanned document.</li>
+        <li><b>Name the video and the speakers.</b> Add the recording date and any department name that helps the reader understand the context.</li>
+        <li><b>Include all spoken content and meaningful sounds.</b> A transcript should not silently remove a question, qualification or interruption that changes the meaning.</li>
+        <li><b>Add relevant on-screen information.</b> Include a phone number, web address or sign that appears only in the picture. Label these additions so readers know they were not spoken.</li>
+        <li><b>Describe visual-only content separately.</b> A transcript of speech is not automatically an audio description. If a demonstration or diagram adds information, provide a described version or an equivalent text explanation.</li>
+        <li><b>Keep every version together.</b> When the video, captions or transcript changes, review all three again and record the approved version.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Practical checklist: plain language</h2>
+      <p class="hint">Recommendations for scripts, graphics, descriptions and the publishing page.</p>
+      <ul class="list">
+        <li><b>Give the video one job.</b> State the audience and the one action they should be able to take after watching. Remove detail that does not support that action.</li>
+        <li><b>Use familiar words and active verbs.</b> Prefer “bring” to “furnish”, “before” to “prior to” and “tell us” to “notify us”. Explain a necessary technical term on first use.</li>
+        <li><b>Write for the ear and the eye.</b> Use short sentences. Read numbers, dates and contact details aloud instead of leaving them only in small on-screen text.</li>
+        <li><b>Do not make colour or position the only clue.</b> Say “Select ‘Book an appointment’”, not “Click the green button on the right”. Keep the same wording in speech, captions and graphics.</li>
+        <li><b>Leave reading time.</b> Hold important text long enough for someone to read it. Avoid stacking a contact number, instruction and logo over a busy background.</li>
+        <li><b>Protect dignity and privacy.</b> Use generic examples unless the people shown have given the required permission. Keep patient records, screens and identifying details out of the frame.</li>
+      </ul>
+      <div class="example">
+        <p><b>Before:</b> “Patients availing the aforementioned service must furnish requisite documentation prior to commencement of the process.”</p>
+        <p><b>After:</b> “Before your appointment, bring a photo ID and your appointment letter.”</p>
+      </div>
+      <p>Plain language does not mean removing necessary detail. It means arranging that detail so the reader can find it, understand it and act on it.</p>
+    </section>
+
+    <section class="card">
+      <h2>Practical checklist: approval and publishing</h2>
+      <p class="hint">Recommendations for a repeatable review, mapped to the NHS six-step approach.</p>
+      <ol class="list">
+        <li><b>Ask and record.</b> At the briefing stage, ask how the intended audience receives information. Record the requested format and language in the project brief without collecting unnecessary personal details.</li>
+        <li><b>Assign reviewers.</b> Name one content owner, one factual reviewer and one accessibility reviewer. The factual reviewer checks names, dates and instructions. The accessibility reviewer checks captions, transcript, description and plain language.</li>
+        <li><b>Flag requirements in the production record.</b> Put the caption language, transcript owner and description decision where the whole team can see them. Flagging is useful only when someone is responsible for acting.</li>
+        <li><b>Share the approved versions.</b> Keep the video, caption file, transcript and approvals together. Tell anyone creating a shorter version which accessibility assets must travel with it.</li>
+        <li><b>Act before publishing.</b> Test the final webpage with a keyboard. Check that the caption control is reachable and labelled, the transcript link is easy to find and the text remains readable on a narrow screen.</li>
+        <li><b>Review after changes or feedback.</b> Recheck the assets when the message, audience or publishing platform changes. Keep a simple record of what was checked and by whom.</li>
+      </ol>
+    </section>
+
+    <section class="card sources" aria-labelledby="sources-title">
+      <h2 id="sources-title">Sources</h2>
+      <p class="hint">Primary standards and official guidance, checked 26 November 2026.</p>
+      <ul class="list">
+        <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded.html">W3C — Understanding WCAG 2.2: Captions (Prerecorded)</a></li>
+        <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/audio-description-prerecorded.html">W3C — Understanding WCAG 2.2: Audio Description (Prerecorded)</a></li>
+        <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/audio-only-and-video-only-prerecorded.html">W3C — Understanding WCAG 2.2: Audio-only and Video-only (Prerecorded)</a></li>
+        <li><a href="https://www.england.nhs.uk/accessible-information-standard/how-to-meet-the-standard/">NHS England — How to meet the Accessible Information Standard</a></li>
+      </ul>
+    </section>
+  </article>
+
+  <section class="gate" id="gate" aria-labelledby="gate-title">
+    <h2 id="gate-title">Get the printable checklist</h2>
+    <p class="sub">Complete the form to unlock the print button. You can also write to <a href="mailto:info@digitinize.com">info@digitinize.com</a>.</p>
+    <form id="leadform" class="formgrid" method="post" action="mailto:info@digitinize.com" enctype="text/plain" novalidate>
+      <div class="hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="f-leave">Leave this field empty</label><input id="f-leave" name="leave_blank" tabindex="-1" autocomplete="off"></div>
+      <div><label for="f-name">Your name *</label><input id="f-name" name="name" required autocomplete="name"></div>
+      <div><label for="f-hosp">Hospital *</label><input id="f-hosp" name="hospital" required autocomplete="organization"></div>
+      <div><label for="f-email">Work email *</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
+      <div><label for="f-phone">Phone (optional)</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+      <div class="full"><input type="hidden" name="source" value="resource-hospital-video-accessibility">
+        <button class="primary" type="submit">Unlock the printable checklist</button></div>
+    </form>
+    <p class="formprivacy">We use these details only to reply to you about this guide. We do not add you to a mailing list and we do not share them.</p>
+    <div class="formmsg" id="formmsg" role="status"></div>
+    <div class="no-print" style="margin-top:16px">
+      <button class="primary" id="printbtn" type="button" disabled>Print / save as PDF</button>
+      <p class="gatenote">The button unlocks after you complete the form.</p>
+    </div>
+  </section>
+  <p class="footnote">Digitinize Creative — video production for hospitals.</p>
+</main>
+<footer class="site">
+  <div class="wrap"><p>© Digitinize Creative · Video production for hospitals · <a href="/">digitinize.com</a></p></div>
+</footer>
+<script>
+(function(){
+  document.getElementById('leadform').addEventListener('submit', function(e){
+    e.preventDefault();
+    var f = e.target, msg = document.getElementById('formmsg');
+    if (f.leave_blank && f.leave_blank.value){ f.reset(); return; }
+    var name = f.elements.name.value.trim();
+    var hospital = f.elements.hospital.value.trim();
+    var email = f.elements.email.value.trim();
+    if (!name || !hospital || !email || email.indexOf('@') < 1){
+      msg.className = 'formmsg err';
+      msg.textContent = 'Please add your name, hospital and a valid work email.';
+      return;
+    }
+    var data = {};
+    Array.prototype.forEach.call(f.elements, function(el){ if (el.name && el.name !== 'leave_blank') data[el.name] = el.value; });
+    fetch('/api/lead', {
+      method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data)
+    }).then(function(r){
+      if (!r.ok) throw new Error('bad status');
+      unlocked();
+    }).catch(function(){
+      unlocked('The form service is not reachable. The print button is unlocked below. Use the email link to send your details.');
+      leadMailto(msg, data);
+    });
+    function unlocked(text){
+      msg.className = 'formmsg ok';
+      msg.textContent = text || 'Thank you — the printable checklist is unlocked. Use the button below.';
+      var btn = document.getElementById('printbtn');
+      btn.disabled = false;
+      btn.scrollIntoView({behavior:'smooth', block:'center'});
+    }
+  });
+  var pb = document.getElementById('printbtn');
+  pb.addEventListener('click', function(){ if (!pb.disabled) window.print(); });
+})();
+</script>
+<script src="/tools/leadform.js"></script>
+</body>
+</html>
